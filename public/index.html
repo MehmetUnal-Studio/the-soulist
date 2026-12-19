@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070f24">
+<link rel="preload" href="assets/poster.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/soulist.webp" as="image" type="image/webp">
+<meta property="og:title" content="The Soulist Coffee &amp; Music House — Alsancak, Girne">
+<meta property="og:description" content="Canlı müzik programı, kafe menüsü ve WhatsApp ile rezervasyon.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>2027 · The Soulist Coffee &amp; Music House — Alsancak, Girne</title>
+<meta name="description" content="Alsancak, Girne’de The Soulist. Gündüz kahve ve ev yapımı tatlılar, akşamları canlı blues, caz ve rock. Sahne programı, rezervasyon ve yol tarifi.">
+<link rel="icon" href="assets/disc.svg">
+<link rel="preload" href="assets/dm-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body class="newyear">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h1m3 0h1M7 17h2m3 0h1"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3.6 17.16a9.8 9.8 0 1 1 3.55 3.46L2 22z"/><path fill="currentColor" stroke="none" d="M7.6 6.6c.4-.36.83-.34 1.28-.32.29 0 .5.1.64.45l1 2.35c.16.37.04.57-.14.82l-.8 1c-.19.19-.14.42.02.68.75 1.31 1.9 2.36 3.33 2.99.29.14.54.11.73-.12l1-1.24c.23-.28.45-.35.81-.18l2.32 1.13c.31.17.37.24.37.53 0 .68-.29 1.49-.68 1.9-.62.67-1.68 1.04-2.49.95-1.8-.2-4.05-1.25-5.91-3.16-1.73-1.8-2.66-3.57-2.65-5.14 0-1.23.55-2.12 1.17-2.64Z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2c1.5 3.2 3.8 5.5 7 7l2-3 5 2v4c0 1-1 2-2 2C11 21 3 13 2 5c0-1 1-2 2-2Z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.7" cy="6.5" r=".6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 17.5V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a href="#home" class="logo" aria-label="The Soulist Coffee & Music House"><b>THE</b><i></i><span>coffee &amp; music house</span></a>
+  <nav id="nav" aria-label="Ana menü" data-label="Navigation">
+   <a href="#live" data-en="Schedule">Program</a>
+   <a href="#menu" data-en="Menu">Menü</a>
+   <a href="#gallery" data-en="The venue">Mekân</a>
+   <a href="#visit" data-en="Visit us">İletişim</a>
+  </nav>
+  <div class="tools">
+   <div class="lang"><button lang="tr" aria-pressed="true" title="Türkçe">TR</button><span>/</span><button lang="en" aria-pressed="false" title="English">EN</button></div>
+   <button class="btn booking" data-open="reserve"><svg><use href="#wa"/></svg><span data-en="Book a table">Rezervasyon</span></button>
+   <button class="hamburger" aria-label="Menüyü aç" data-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="hero" id="home">
+  <div class="film">
+   <video class="scene" poster="assets/poster.webp" preload="none" playsinline muted loop aria-hidden="true">
+    <source media="(max-width: 760px)" src="assets/mobile.mp4" type="video/mp4">
+    <source src="assets/film.mp4" type="video/mp4">
+   </video>
+   <img class="film-cover" alt="" fetchpriority="high" decoding="sync" src="assets/poster.webp">
+   <div class="film-controls">
+    <button id="playback" aria-label="Filmi oynat">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M7 4v16l13-8z"/><path class="pause-shape" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <button id="expand" aria-label="Filmi büyüt">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path class="expand-shape" d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/><path class="collapse-shape" d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg>
+    </button>
+   </div>
+  </div>
+  <div class="party" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap intro">
+   <div class="wish"><span data-en="Happy New Year">Hoş geldin</span> 2027</div>
+   <h1 class="brand" aria-label="The Soulist Coffee &amp; Music House"><b>THE</b><i aria-hidden="true"></i><em>coffee &amp; music house</em></h1>
+   <div class="meta"><a href="#visit"><svg><use href="#pin"/></svg><span data-en="Alsancak, Kyrenia">Alsancak, Girne</span></a><i></i><a href="#live"><svg><use href="#time"/></svg><span id="today"></span></a></div>
+   <div class="actions"><a class="btn" href="#live"><svg><use href="#cal"/></svg><span data-en="Live music">Canlı müzik</span></a><a class="btn outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=35.347522,33.207259" target="_blank" rel="noopener"><svg><use href="#pin"/></svg><span data-en="Get directions">Yol tarifi</span></a></div>
+  </div>
+ </section>
+ <section id="live" class="wrap">
+  <div class="heading"><h2 data-en="Weekly schedule">Haftalık program</h2><a class="social" href="https://www.instagram.com/thesoulistcafe/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span data-en="This week’s line-up">Bu haftanın sanatçıları</span></a></div>
+  <div id="week"></div>
+  <p class="holiday" data-en="Please check with us for New Year’s Eve hours and the line-up.">Yılbaşı gecesinin programı ve saatleri için bize WhatsApp’tan ulaşabilirsiniz.</p>
+  <p class="note"><svg><use href="#music"/></svg><span data-en="Shows usually start at 21:30. Check Instagram for this week’s artists and any changes.">Konserler genellikle 21.30’da başlıyor. Haftanın sanatçılarını ve saat değişikliklerini Instagram’da duyuruyoruz.</span></p>
+ </section>
+ <section id="menu" class="tint">
+  <div class="wrap split">
+   <div class="food">
+    <h2 data-en="Café & bar">Kafe ve bar</h2>
+    <div class="filters" role="group" aria-label="Menü kategorileri" data-label="Menu categories">
+     <button aria-pressed="true" aria-controls="coffee" data-en="Coffee & tea">Kahve ve çay</button>
+     <button aria-pressed="false" aria-controls="oven" data-en="Bakery">Fırından</button>
+     <button aria-pressed="false" aria-controls="bar" data-en="Bar">Bar</button>
+    </div>
+    <div id="coffee" class="items">
+     <h3 data-en="Coffee">Kahve</h3><p data-en="Espresso, Americano, macchiato, flat white, cappuccino, latte, mocha, filter coffee and Turkish coffee">Espresso, Americano, macchiato, flat white, cappuccino, latte, mocha, filtre kahve ve Türk kahvesi</p>
+     <h3 data-en="Other hot drinks">Diğer sıcak içecekler</h3><p data-en="Tea, chai latte and hot chocolate">Çay, chai latte ve sıcak çikolata</p>
+    </div>
+    <div id="oven" class="items" hidden>
+     <h3 data-en="Something sweet">Tatlılar</h3><p data-en="Homemade cakes, muffins and cheesecake">Ev yapımı kekler, muffin ve cheesecake</p>
+     <h3 data-en="Something savoury">Tuzlular</h3><p data-en="Ask us about today’s homemade savoury pastries.">Günün tuzlu hamur işlerini tezgâhta bulabilirsiniz.</p>
+    </div>
+    <div id="bar" class="items" hidden>
+     <h3 data-en="Drinks">İçecekler</h3><p data-en="Cocktails, beer, red and white wines and soft drinks">Kokteyller, bira, kırmızı ve beyaz şarap, alkolsüz içecekler</p>
+     <h3 data-en="Spirits">Sert içkiler</h3><p data-en="Whisky, gin, vodka, tequila and liqueurs">Viski, cin, votka, tekila ve likörler</p>
+    </div>
+   </div>
+   <div class="dish">
+    <img src="assets/coffee.webp" alt="Kahve ve muffin" data-alt="Coffee and muffins" loading="lazy">
+    <img src="assets/bakery.webp" alt="Ev yapımı kekler" data-alt="Fresh cakes at the counter" hidden loading="lazy">
+    <img src="assets/bar.webp" alt="Barda kokteyl" data-alt="A cocktail at the bar" hidden loading="lazy">
+   </div>
+  </div>
+ </section>
+ <section class="wrap" id="gallery">
+  <div class="heading"><h2 data-en="Inside The Soulist">Mekân</h2>
+  <p data-en="Since 2017, our tables in Alsancak have been a place for coffee by day and live blues, jazz and rock by night.">2017’den beri Alsancak’ta gündüzleri kahve, akşamları canlı blues, caz ve rock için bir araya geliyoruz.</p></div>
+  <div class="grid">
+   <button><img src="assets/stage-sm.webp" data-full="assets/stage.webp" decoding="async" alt="Sahnede gitaristler" data-alt="Guitarists on stage" loading="lazy"></button>
+   <button><img src="assets/brass-sm.webp" data-full="assets/brass.webp" decoding="async" alt="Trombon solosu" data-alt="Trombone solo" loading="lazy"></button>
+   <button><img src="assets/lounge-sm.webp" data-full="assets/lounge.webp" decoding="async" alt="Kafenin içinden" data-alt="Inside the café" loading="lazy"></button>
+   <button><img src="assets/vocals-sm.webp" data-full="assets/vocals.webp" decoding="async" alt="Mikrofonda gitarist" data-alt="Guitarist at the microphone" loading="lazy"></button>
+   <button><img src="assets/house-sm.webp" data-full="assets/house.webp" decoding="async" alt="The Soulist önünde klasik otomobil" data-alt="A vintage car outside The Soulist" loading="lazy"></button>
+   <button><img src="assets/wine-sm.webp" data-full="assets/wine.webp" decoding="async" alt="Sahne ışıkları ve kırmızı şarap" data-alt="Stage lights and a glass of red wine" loading="lazy"></button>
+   <button><img src="assets/drummer-sm.webp" data-full="assets/drummer.webp" decoding="async" alt="Sahnenin arkasından davulcu" data-alt="The drummer from backstage" loading="lazy"></button>
+   <button><img src="assets/mic-sm.webp" data-full="assets/mic.webp" decoding="async" alt="The Soulist tabelası ve mikrofon" data-alt="Microphone under the Soulist sign" loading="lazy"></button>
+  </div>
+ </section>
+ <section id="visit" class="dark">
+  <div class="wrap split">
+   <div>
+    <h2 data-en="Visit us">Bize ulaşın</h2>
+    <address>Karaoğlanoğlu Caddesi No. 10<br><span data-en="Alsancak, Kyrenia · North Cyprus">Alsancak, Girne · Kuzey Kıbrıs</span></address>
+    <a class="number" href="tel:+905488398994">+90 548 839 89 94</a>
+    <div class="actions">
+     <button class="btn" data-open="reserve"><svg><use href="#wa"/></svg><span data-en="Book a table">Rezervasyon</span></button>
+     <a class="btn outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=35.347522,33.207259" target="_blank" rel="noopener"><svg><use href="#pin"/></svg><span data-en="Get directions">Yol tarifi</span></a>
+    </div>
+   </div>
+   <img src="assets/outside.webp" alt="The Soulist’in Alsancak’taki terası" data-alt="The Soulist terrace in Alsancak" loading="lazy">
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>© The Soulist Coffee &amp; Music House</span><a href="https://www.instagram.com/thesoulistcafe/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg>Instagram</a></footer>
+<div class="bookbar">
+ <a class="call" href="tel:+905488398994" aria-label="Telefonla ara" data-label="Call The Soulist"><svg><use href="#phone"/></svg></a>
+ <button class="whatsapp" data-open="reserve"><svg><use href="#wa"/></svg><span data-en="Book via WhatsApp">WhatsApp ile rezervasyon</span></button>
+</div>
+<dialog id="reserve" aria-labelledby="reserve-title">
+ <button class="close circle" aria-label="Kapat" data-label="Close"><svg><use href="#x"/></svg></button>
+ <h2 id="reserve-title" data-en="Book a table">Rezervasyon</h2>
+ <div class="recipient">The Soulist · <a href="tel:+905488398994">+90 548 839 89 94</a></div>
+ <div class="date-row">
+  <button id="day0" data-en="Today">Bugün</button>
+  <button id="day1" data-en="Tomorrow">Yarın</button>
+  <label class="calendar"><svg><use href="#cal"/></svg><span data-en="Pick date">Tarih seç</span><input id="booking-date" type="date" aria-label="Rezervasyon tarihi" data-label="Booking date" required></label>
+ </div>
+ <div class="chosen"><span id="chosen-date"></span><span id="music-hint"><span class="sr" data-en="Live music at ">Canlı müzik saati </span><svg><use href="#music"/></svg>21:30</span></div>
+ <div class="details">
+  <div>
+   <label for="arrival" data-en="Arrival time">Geliş saati</label>
+   <div class="timebox"><select id="arrival"></select><svg><use href="#next"/></svg></div>
+  </div>
+  <div>
+   <span data-en="Guests">Kişi sayısı</span>
+   <div class="stepper">
+    <button id="less" aria-label="Kişi sayısını azalt" data-label="Remove guest">−</button>
+    <output id="guests" aria-live="polite">2</output>
+    <button id="more" aria-label="Kişi sayısını artır" data-label="Add guest">+</button>
+   </div>
+  </div>
+ </div>
+ <label class="guest-name"><span data-en="Name">İsim</span> <small data-en="(optional)">(isteğe bağlı)</small>
+  <input type="text" id="guest" name="name" autocomplete="given-name" maxlength="65" enterkeyhint="done">
+ </label>
+ <div id="booking-error" role="alert" hidden></div>
+ <a id="send" class="whatsapp" rel="noreferrer noopener" target="_blank"><svg><use href="#wa"/></svg><span data-en="Open WhatsApp">WhatsApp’ta aç</span></a>
+ <p class="notice" data-en="Tap Send in WhatsApp. Your table is booked once Alper confirms.">WhatsApp’ta Gönder’e dokunun. Alper onayladığında rezervasyonunuz kesinleşir.</p>
+</dialog>
+<dialog id="viewer" aria-label="Fotoğraf galerisi" data-label="Photo gallery">
+ <button class="close circle" aria-label="Kapat" data-label="Close"><svg><use href="#x"/></svg></button>
+ <button class="prev circle" aria-label="Önceki fotoğraf" data-label="Previous photo"><svg><use href="#next"/></svg></button>
+ <img alt="">
+ <button class="next circle" aria-label="Sonraki fotoğraf" data-label="Next photo"><svg><use href="#next"/></svg></button>
+</dialog>
+</body>
+</html>
