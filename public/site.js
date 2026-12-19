@@ -1,9 +1,9 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => Array.from(document.querySelectorAll(selector))
-// Monday first. The third field is the regular show time, not a confirmed booking.
+// Venue opening hours, Monday first.
 const hours = [
- ['09:30','22:30'], ['08:00','23:00','21:30'], ['10:00','01:00','21:30'],
- ['08:00','23:00'], ['10:00','02:00','21:30'], ['10:00','02:00','21:30'], ['09:30','22:30']
+ ['09:30','22:30'], ['08:00','23:00'], ['10:00','01:00'],
+ ['08:00','23:00'], ['10:00','02:00'], ['10:00','02:00'], ['09:30','22:30']
 ]
 const clock = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Nicosia', weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
 function renderWeek(lang){
@@ -17,12 +17,10 @@ function renderWeek(lang){
  const afterMidnight=yClose<yOpen && parts.hour+':'+parts.minute < yClose
  $('#today').textContent=afterMidnight ? (tr ? 'Kapanış '+yClose : 'Open until '+yClose) :
     (tr?'Bugün ':'Today ')+open+' – '+close
- $('#week').replaceChildren(...hours.map(([from,to,show],i)=>{
+ $('#week').replaceChildren(...hours.map(([from,to],i)=>{
    const el=document.createElement('div')
    if(i===day)el.setAttribute('aria-current','date')
-   const label=tr?'Canlı müzik':'Live music'
-   el.innerHTML='<h3>'+names[i]+'</h3><span>'+from+' – '+to+'</span>'+(show?
-    '<b><svg aria-hidden="true"><use href="#music"/></svg><span class="sr">'+label+' </span>'+show+'</b>':'')
+   el.innerHTML='<h3>'+names[i]+'</h3><span>'+from+' – '+to+'</span>'
    return el
  }))
 }
@@ -74,7 +72,7 @@ function waitForFrame(){
  }
 }
 function wantsFilm(){
- return autoPlay && !document.querySelector("dialog[open]") && (inView || isLarge()) && !document.hidden
+ return autoPlay && !document.body.classList.contains('cafe') && !document.querySelector("dialog[open]") && (inView || isLarge()) && !document.hidden
 }
 function runFilm(){
  if(!wantsFilm()){
@@ -142,6 +140,8 @@ const localizable = [
 function translate(lang){
   document.documentElement.lang = lang
   renderWeek(lang)
+  renderPosters()
+  syncSong()
   syncControls()
   localizable.forEach(item => {
     if(item.attr === 'textContent') item.el.textContent = item[lang]
@@ -154,7 +154,6 @@ function translate(lang){
 languages.forEach(b => b.onclick = () => translate(b.lang))
 let current = 'tr'
 try { if(localStorage.getItem('soulist-language') === 'en') current='en' } catch {}
-translate(current)
 
 const toggle = $('.hamburger')
 const nav = $('nav')
@@ -176,7 +175,7 @@ matchMedia('(max-width:900px)').addEventListener('change',()=>toggleNav(false))
 all('[data-open]').forEach(b => b.onclick = () => {
   if(nav.contains(b) && nav.classList.contains('open')) toggle.focus()
   toggleNav(false)
-  if(b.dataset.open==='reserve') prepareBooking()
+  if(b.dataset.open==='reserve'){selectedShow=null;prepareBooking()}
   document.getElementById(b.dataset.open).showModal()
   video.pause()
 })
@@ -244,7 +243,9 @@ function slots(iso,now){
  const [open,close]=hours[i].map(asMinutes)
  const [prevStart,prevEnd]=hours[(i+6)%7].map(asMinutes)
  const times=[]
- for(let m=0;m<1440;m+=30){
+ const announced=program.concerts.filter(g=>g.date===iso).map(g=>asMinutes(g.time))
+ for(let m=0;m<1440;m++) {
+  if(m%30 && !announced.includes(m))continue
   if(iso===now.date && m<=now.minutes)continue
   // A post-midnight arrival belongs to the calendar date printed in the message.
   if((prevStart>prevEnd && m<prevEnd)||(m>=open && (close<open || m<close))){
@@ -261,6 +262,7 @@ function updateLink(){
  const body=tr
   ? ['Merhaba Alper, The Soulist’te masa ayırtmak istiyorum.',formatDay(d,true)+' · Saat '+t+' · '+guests+' kişi',name?'İsim: '+name:'','Müsaitlik durumunu teyit edebilir misiniz?']
   : ['Hi Alper, I’d like to book a table at The Soulist.',formatDay(d,true)+' · '+t+' · '+guests+(guests===1?' guest':' guests'),name?'Name: '+name:'','Could you please confirm availability?']
+ if(selectedShow && selectedShow.date===d)body.splice(1,0,selectedShow.title+' · '+selectedShow.time)
  send.href='https://wa.me/905488398994?text='+encodeURIComponent(body.filter(Boolean).join('\n'))
 }
 function selectDate(d,now=localTime()){
@@ -273,9 +275,14 @@ function selectDate(d,now=localTime()){
  $('#day1').setAttribute('aria-pressed',tomorrow)
  $('.calendar').classList.toggle('selected',!today && !tomorrow)
  $('#chosen-date').textContent=formatDay(d,d.slice(0,4)!==now.date.slice(0,4))
- $('#music-hint').hidden=!hours[dayIndex(d)][2]
+ const concert=selectedShow?.date===d ? selectedShow : null
+ const start=concert?.time||program.concerts.find(g=>g.date===d)?.time
+ $('#music-hint').hidden=!start
+ $('#show-hour').textContent=start||''
+ $('#selected-show').hidden=!concert
+ $('#selected-show').textContent=concert?.title||''
  arrival.replaceChildren(...times.map(time=>new Option(time,time)))
- arrival.value=times.find(t=>t>='21:00')||times[0]||''
+ arrival.value=concert && times.includes(concert.time) ? concert.time : times.find(t=>t>='21:00')||times[0]||''
  $('#booking-error').hidden=true
  updateLink()
 }
@@ -317,3 +324,131 @@ send.onclick=e=>{
  }
  updateLink()
 }
+
+function flipRecord(){
+ const b=document.body.classList.toggle('cafe')
+ $('#flip').setAttribute('aria-pressed',String(b))
+ $('.turntable').dispatchEvent(new Event('sidechange'))
+ runFilm()
+}
+const song=$('#anniversary'),turntable=$('.turntable')
+const songButtons=[$('#vinyl'),$('#song-title')]
+function syncSong(){
+ const active=!song.paused && !song.ended
+ turntable.classList.toggle('on-air',active)
+ const action=document.documentElement.lang==='tr'
+  ? 'I Came for Coffee şarkısını '+(active?'duraklat':song.currentTime&&!song.ended?'devam ettir':'çal')
+  : (active?'Pause':song.currentTime&&!song.ended?'Resume':'Play')+' I Came for Coffee'
+ songButtons.forEach(button=>button.setAttribute('aria-label',action))
+}
+function showSongError(){
+ $('#song-error').textContent=document.documentElement.lang==='tr'?'Şarkı açılamadı. Tekrar dokunun.':'Could not play. Tap to retry.'
+ $('#song-error').hidden=false
+}
+function toggleSong(){
+ $('#song-error').hidden=true
+ if(!song.paused){song.pause();syncSong();return}
+ if(song.error)song.load()
+ if(song.ended)song.currentTime=0
+ song.play().catch(error=>{if(error.name!=='AbortError')showSongError();syncSong()})
+}
+songButtons.forEach(button=>button.addEventListener('click',toggleSong))
+for(const event of ['play','playing','pause','ended','error','emptied'])song.addEventListener(event,syncSong)
+song.addEventListener('timeupdate',()=>{
+ const seconds=Math.floor(song.currentTime)
+ $('#elapsed').textContent=song.ended?'3:59':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+})
+song.addEventListener('ended',()=>{$('#elapsed').textContent='3:59'})
+window.addEventListener('pagehide',()=>song.pause())
+$('#flip').addEventListener('click',flipRecord)
+
+let selectedShow=null
+const rail=$('#posters'), posterView=$('#poster-view')
+function nextShows(){
+ const now=localTime()
+ return program.concerts.filter(g=>g.date>now.date||g.date===now.date&&asMinutes(g.time)>now.minutes)
+  .sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
+}
+function openBooking(g){
+ if(posterView.open)posterView.close()
+ if(!g.date){
+  selectedShow=null
+  prepareBooking()
+  $('#reserve').showModal()
+  video.pause()
+  return
+ }
+ const now=localTime()
+ if(!slots(g.date,now).length || g.date===now.date && asMinutes(g.time)<=now.minutes){renderPosters();return}
+ selectedShow=g
+ selectDate(g.date,now)
+ $('#reserve').showModal()
+ $('#reserve').scrollTop=0
+ video.pause()
+}
+function syncRail(){
+ const max=rail.scrollWidth-rail.clientWidth
+ $('.paging').hidden=max<2
+ $('#prev-gig').disabled=rail.scrollLeft<2
+ $('#next-gig').disabled=rail.scrollLeft>=max-2
+}
+function renderPosters(){
+ const tr=document.documentElement.lang==='tr', gigs=nextShows()
+ const schedule=gigs.length>0
+ $('#lineup-title').textContent=schedule?(tr?'Haftalık program':'Weekly schedule'):(tr?'Sahnenin sesi':'Our sound')
+ const cards=(schedule?gigs:program.genres).map((g,index)=>{
+  const item=document.createElement('article')
+  item.setAttribute('role','listitem')
+  item.innerHTML='<button class="poster" aria-haspopup="dialog"><span class="art"><img loading="lazy" alt=""></span><span class="enlarge"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><div class="gig-date"><time></time><b></b></div><button class="ticket" aria-haspopup="dialog"><svg><use href="#wa"/></svg><span></span></button>'
+  const poster=item.querySelector('.poster'),art=item.querySelector('.art'),book=item.querySelector('.ticket')
+  art.querySelector('img').src=g.image
+  let detail='The Soulist · Alsancak, '+(tr?'Girne':'Kyrenia')+' · KKTC'
+  if(!schedule){
+   art.classList.add('sleeve','vol-'+(index+1))
+   art.style.setProperty('--paper',g.ink)
+   art.insertAdjacentHTML('beforeend','<span class="mast">THE SOULIST <i>✦</i> LIVE</span><strong lang="en"></strong><span class="stamp">ALSANCAK &nbsp; ✦ &nbsp; KKTC</span><small>VOL. 0'+(index+1)+'</small>')
+   art.querySelector('strong').textContent=g.lines.join('\n')
+   item.querySelector('.gig-date').remove()
+   book.remove()
+  }else{
+   const name=document.createElement('h3')
+   name.textContent=g.title
+   poster.after(name)
+   detail=formatDay(g.date)+' · '+g.time
+   item.querySelector('time').dateTime=g.date+'T'+g.time
+   item.querySelector('time').textContent=dayAt(g.date).toLocaleDateString(tr?'tr-TR':'en-GB',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric'})
+   item.querySelector('.gig-date b').textContent=g.time
+  }
+  const desc=g.title+', '+detail
+  poster.setAttribute('aria-label',(tr?'Afişi büyüt, ':'Enlarge poster, ')+desc)
+  const label=tr?'Masa ayırt':'Book a table'
+  book.setAttribute('aria-label',label+', '+desc)
+  book.querySelector('span').textContent=label
+  book.onclick=()=>openBooking(g)
+  poster.onclick=()=>{
+   $('#large-art').replaceChildren(art.cloneNode(true))
+   $('#show-name').textContent=g.title
+   $('#show-time').textContent=detail
+   $('#show-book').onclick=()=>openBooking(g)
+   posterView.showModal()
+   posterView.scrollTop=0
+   video.pause()
+  }
+  return item
+ })
+ rail.replaceChildren(...cards)
+ requestAnimationFrame(syncRail)
+}
+function pageBy(n){
+ if(rail.firstChild)rail.scrollBy({left:n*(rail.firstChild.offsetWidth+parseFloat(getComputedStyle(rail).columnGap)),behavior:reduced.matches?'instant':'smooth'})
+}
+$('#next-gig').onclick=()=>pageBy(1)
+$('#prev-gig').onclick=()=>pageBy(-1)
+rail.addEventListener('scroll',syncRail,{passive:true})
+new ResizeObserver(syncRail).observe(rail)
+translate(current)
+let lastShows=JSON.stringify(nextShows())
+setInterval(()=>{
+ const currentShows=JSON.stringify(nextShows())
+ if(lastShows!==currentShows){lastShows=currentShows;renderPosters()}
+},60000)

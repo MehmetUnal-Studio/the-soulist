@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070f24">
+<meta name="theme-color" content="#1a100e">
 <link rel="preload" href="assets/poster.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="assets/soulist.webp" as="image" type="image/webp">
-<meta property="og:title" content="The Soulist Coffee &amp; Music House — Alsancak, Girne">
-<meta property="og:description" content="Canlı müzik programı, kafe menüsü ve WhatsApp ile rezervasyon.">
+<meta property="og:title" content="The Soulist · 10. Yıl — Alsancak, Girne, KKTC">
+<meta property="og:description" content="The Soulist’in 10. yıl şarkısını dinle. Canlı müzik, kahve ve WhatsApp ile masa rezervasyonu.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>2027 · The Soulist Coffee &amp; Music House — Alsancak, Girne</title>
-<meta name="description" content="Alsancak, Girne’de The Soulist. Gündüz kahve ve ev yapımı tatlılar, akşamları canlı blues, caz ve rock. Sahne programı, rezervasyon ve yol tarifi.">
+<title>10. Yıl · The Soulist Coffee &amp; Music House — Alsancak, Girne</title>
+<meta name="description" content="Alsancak, Girne’de The Soulist. Gündüz kahve ve ev yapımı tatlılar, akşamları canlı rock ’n’ roll, blues ve caz. Sahne programı, rezervasyon ve yol tarifi.">
 <link rel="icon" href="assets/disc.svg">
 <link rel="preload" href="assets/dm-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="style.css?v=ten-gold">
+<script src="program.js" defer></script>
+<script src="site.js?v=ten-gold" defer></script>
+<script src="record.min.js" defer fetchpriority="low"></script>
 </head>
-<body class="newyear">
+<body class="decade">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
 <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h1m3 0h1M7 17h2m3 0h1"/></symbol>
@@ -26,6 +28,7 @@
 <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
 
+<symbol id="coffee" viewBox="0 0 24 24"><path d="M3 8h14v6a7 7 0 0 1-14 0zM17 9h2a3 3 0 0 1 0 6h-2M2 21h17M6 5 5 2m6 3-1-3m6 3-1-3"/></symbol>
 <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="music" viewBox="0 0 24 24"><path d="M9 17.5V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
 </svg>
@@ -63,19 +66,43 @@
     </button>
    </div>
   </div>
-  <div class="party" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="daylight" aria-hidden="true"></div>
+  <div class="turntable">
+    <span class="twinkles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <audio id="anniversary" preload="none" src="assets/i-came-for-coffee.mp3"></audio>
+    <button id="vinyl" aria-label="I Came for Coffee şarkısını çal" aria-controls="anniversary">
+     <span class="imprint" aria-hidden="true"></span><canvas aria-hidden="true"></canvas>
+     <span class="needle" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="play-mark" d="M6 3L21 12 6 21Z"/><path class="pause-mark" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></span>
+    </button>
+    <span id="song-error" role="status" hidden></span>
+    <div class="side-controls">
+     <button id="song-title" aria-controls="anniversary"><strong>I Came for Coffee</strong><span class="pressing"><span class="for-a" data-en="Side A · Stage">A yüzü · Sahne</span><span class="for-b" data-en="Side B · Café">B yüzü · Kafe</span><span id="elapsed">3:59</span></span></button>
+     <button id="flip" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.6"/><path d="M12 2v20" stroke-dasharray="2 3"/></svg><span data-en="Flip the record">Plağı çevir</span></button>
+    </div>
+  </div>
   <div class="wrap intro">
-   <div class="wish"><span data-en="Happy New Year">Hoş geldin</span> 2027</div>
+   <div class="years"><i></i><span>2017</span><b aria-hidden="true">✦</b><span>2027</span><i></i></div>
    <h1 class="brand" aria-label="The Soulist Coffee &amp; Music House"><b>THE</b><i aria-hidden="true"></i><em>coffee &amp; music house</em></h1>
+   <p class="jubilee" data-en="Ten years together.">Birlikte 10 yıl.</p>
    <div class="meta"><a href="#visit"><svg><use href="#pin"/></svg><span data-en="Alsancak, Kyrenia">Alsancak, Girne</span></a><i></i><a href="#live"><svg><use href="#time"/></svg><span id="today"></span></a></div>
-   <div class="actions"><a class="btn" href="#live"><svg><use href="#cal"/></svg><span data-en="Live music">Canlı müzik</span></a><a class="btn outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=35.347522,33.207259" target="_blank" rel="noopener"><svg><use href="#pin"/></svg><span data-en="Get directions">Yol tarifi</span></a></div>
+   <div class="actions"><a class="btn for-a" href="#live"><svg><use href="#cal"/></svg><span data-en="Live music">Canlı müzik</span></a><a class="btn for-b" href="#menu"><svg><use href="#coffee"/></svg><span data-en="Café menu">Kafe menüsü</span></a><a class="btn outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=35.347522,33.207259" target="_blank" rel="noopener"><svg><use href="#pin"/></svg><span data-en="Get directions">Yol tarifi</span></a></div>
   </div>
  </section>
+ <div class="marquee" lang="en">
+  <div><b>Oldies &amp; Goldies</b><i aria-hidden="true"></i><b>Rock ’n’ Roll</b><i aria-hidden="true"></i><b>Rhythm &amp; Blues</b><i aria-hidden="true"></i><b>Soul &amp; Jazz</b></div>
+ </div>
  <section id="live" class="wrap">
-  <div class="heading"><h2 data-en="Weekly schedule">Haftalık program</h2><a class="social" href="https://www.instagram.com/thesoulistcafe/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span data-en="This week’s line-up">Bu haftanın sanatçıları</span></a></div>
-  <div id="week"></div>
-  <p class="holiday" data-en="Please check with us for New Year’s Eve hours and the line-up.">Yılbaşı gecesinin programı ve saatleri için bize WhatsApp’tan ulaşabilirsiniz.</p>
-  <p class="note"><svg><use href="#music"/></svg><span data-en="Shows usually start at 21:30. Check Instagram for this week’s artists and any changes.">Konserler genellikle 21.30’da başlıyor. Haftanın sanatçılarını ve saat değişikliklerini Instagram’da duyuruyoruz.</span></p>
+  <div class="heading"><h2 id="lineup-title">Sahnede</h2>
+   <div class="lineup-tools">
+    <a class="social" href="https://www.instagram.com/thesoulistcafe/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span data-en="This week on Instagram">Haftalık program</span></a>
+    <div class="paging">
+     <button id="prev-gig" aria-label="Önceki afiş" data-label="Previous poster" aria-controls="posters"><svg><use href="#next"/></svg></button>
+     <button id="next-gig" aria-label="Sonraki afiş" data-label="Next poster" aria-controls="posters"><svg><use href="#next"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div id="posters" role="list" aria-label="Sahne afişleri" data-label="Stage posters"></div>
+  <details id="hours"><summary><svg><use href="#time"/></svg><span data-en="Opening hours">Açılış saatleri</span><svg><use href="#next"/></svg></summary><div id="week"></div></details>
  </section>
  <section id="menu" class="tint">
   <div class="wrap split">
@@ -108,7 +135,7 @@
  </section>
  <section class="wrap" id="gallery">
   <div class="heading"><h2 data-en="Inside The Soulist">Mekân</h2>
-  <p data-en="Since 2017, our tables in Alsancak have been a place for coffee by day and live blues, jazz and rock by night.">2017’den beri Alsancak’ta gündüzleri kahve, akşamları canlı blues, caz ve rock için bir araya geliyoruz.</p></div>
+  <p data-en="To every musician who took the stage and everyone who pulled up a chair in Alsancak since 2017, thank you for ten years together.">2017’den beri Alsancak’ta sahnemize çıkan müzisyenlere ve masalarımızı paylaşan herkese teşekkürler. Bu on yılı birlikte geçirdik.</p></div>
   <div class="grid">
    <button><img src="assets/stage-sm.webp" data-full="assets/stage.webp" decoding="async" alt="Sahnede gitaristler" data-alt="Guitarists on stage" loading="lazy"></button>
    <button><img src="assets/brass-sm.webp" data-full="assets/brass.webp" decoding="async" alt="Trombon solosu" data-alt="Trombone solo" loading="lazy"></button>
@@ -140,16 +167,23 @@
  <a class="call" href="tel:+905488398994" aria-label="Telefonla ara" data-label="Call The Soulist"><svg><use href="#phone"/></svg></a>
  <button class="whatsapp" data-open="reserve"><svg><use href="#wa"/></svg><span data-en="Book via WhatsApp">WhatsApp ile rezervasyon</span></button>
 </div>
+<dialog id="poster-view" aria-labelledby="show-name">
+ <button class="close circle" aria-label="Kapat" data-label="Close"><svg><use href="#x"/></svg></button>
+ <div id="large-art"></div>
+ <div class="show-info"><h2 id="show-name"></h2><p id="show-time"></p></div>
+ <button class="btn" id="show-book"><svg><use href="#wa"/></svg><span data-en="Book a table">Masa ayırt</span></button>
+</dialog>
 <dialog id="reserve" aria-labelledby="reserve-title">
  <button class="close circle" aria-label="Kapat" data-label="Close"><svg><use href="#x"/></svg></button>
  <h2 id="reserve-title" data-en="Book a table">Rezervasyon</h2>
  <div class="recipient">The Soulist · <a href="tel:+905488398994">+90 548 839 89 94</a></div>
+ <p id="selected-show" hidden></p>
  <div class="date-row">
   <button id="day0" data-en="Today">Bugün</button>
   <button id="day1" data-en="Tomorrow">Yarın</button>
   <label class="calendar"><svg><use href="#cal"/></svg><span data-en="Pick date">Tarih seç</span><input id="booking-date" type="date" aria-label="Rezervasyon tarihi" data-label="Booking date" required></label>
  </div>
- <div class="chosen"><span id="chosen-date"></span><span id="music-hint"><span class="sr" data-en="Live music at ">Canlı müzik saati </span><svg><use href="#music"/></svg>21:30</span></div>
+ <div class="chosen"><span id="chosen-date"></span><span id="music-hint"><span class="sr" data-en="Live music at ">Canlı müzik saati </span><svg><use href="#music"/></svg><span id="show-hour">21:30</span></span></div>
  <div class="details">
   <div>
    <label for="arrival" data-en="Arrival time">Geliş saati</label>
